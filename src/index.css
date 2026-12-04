@@ -32,28 +32,28 @@
 }
 
 .hero-food-image {
-  image-rendering: -webkit-optimize-contrast;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
+/* Smooth 100% -> 103.5% cinematic push-in across 4s dwell + 900ms overlap */
 @keyframes heroZoomIn {
   0% {
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: scale(1.035);
+    transform: translate3d(0, 0, 0) scale(1.035);
   }
 }
 
+/* Pure GPU-composited directional reveals + cross-dissolve (no clip-path paint glitches on mobile) */
 @keyframes heroRevealLeft {
   0% {
     opacity: 0;
-    clip-path: inset(0 6% 0 0);
-    transform: translate3d(-1%, 0, 0);
+    transform: translate3d(-1.4%, 0, 0);
   }
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
   }
 }
@@ -61,12 +61,10 @@
 @keyframes heroRevealRight {
   0% {
     opacity: 0;
-    clip-path: inset(0 0 0 6%);
-    transform: translate3d(1%, 0, 0);
+    transform: translate3d(1.4%, 0, 0);
   }
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
   }
 }
@@ -74,12 +72,10 @@
 @keyframes heroRevealUp {
   0% {
     opacity: 0;
-    clip-path: inset(5% 0 0 0);
-    transform: translate3d(0, 0.9%, 0);
+    transform: translate3d(0, 1.2%, 0);
   }
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
   }
 }
@@ -87,12 +83,10 @@
 @keyframes heroRevealDown {
   0% {
     opacity: 0;
-    clip-path: inset(0 0 5% 0);
-    transform: translate3d(0, -0.9%, 0);
+    transform: translate3d(0, -1.2%, 0);
   }
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
   }
 }

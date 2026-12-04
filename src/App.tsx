@@ -19,21 +19,18 @@ const SLIDE_INTERVAL_MS = 4000;
 interface ViewportMetrics {
   isPortrait: boolean;
   isCompactLandscape: boolean;
-  isUltraWide: boolean;
 }
 
 const getViewportMetrics = (): ViewportMetrics => {
   if (typeof window === 'undefined') {
-    return { isPortrait: false, isCompactLandscape: false, isUltraWide: false };
+    return { isPortrait: false, isCompactLandscape: false };
   }
   const w = window.innerWidth;
   const h = window.innerHeight;
   const isPortrait = h > w;
-  const aspect = h > 0 ? w / h : 16 / 9;
   return {
     isPortrait,
     isCompactLandscape: !isPortrait && h < 520,
-    isUltraWide: !isPortrait && aspect > 2.1,
   };
 };
 
@@ -42,7 +39,7 @@ export default function App() {
   const [viewport, setViewport] = useState<ViewportMetrics>(getViewportMetrics);
   const lastManualAdvanceRef = useRef<number>(0);
 
-  // Track viewport orientation & aspect cleanly across phones, foldables, tablets, laptops & ultrawide screens
+  // Track viewport orientation cleanly across phones, foldables, tablets, laptops & desktops
   useEffect(() => {
     const updateViewportMode = () => {
       setViewport(getViewportMetrics());
@@ -74,7 +71,10 @@ export default function App() {
   }, []);
 
   const advanceSlideshow = useCallback(() => {
-    lastManualAdvanceRef.current = Date.now();
+    const now = Date.now();
+    // Guard rapid double-taps mid-900ms dissolve to prevent opacity snaps while staying responsive
+    if (now - lastManualAdvanceRef.current < 850) return;
+    lastManualAdvanceRef.current = now;
     setActiveIndex((prev) => (prev + 1) % DISH_SLIDES.length);
   }, []);
 
@@ -84,7 +84,7 @@ export default function App() {
     setActiveIndex(0);
   }, []);
 
-  const { isPortrait, isCompactLandscape, isUltraWide } = viewport;
+  const { isPortrait, isCompactLandscape } = viewport;
 
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden bg-[#360915] text-[#FFFFFF] flex flex-col justify-between">
@@ -95,14 +95,10 @@ export default function App() {
       />
 
       {/* Full-screen cinematic automatic food slideshow */}
-      <HeroSlideshow
-        activeIndex={activeIndex}
-        isPortrait={isPortrait}
-        isUltraWide={isUltraWide}
-      />
+      <HeroSlideshow activeIndex={activeIndex} isPortrait={isPortrait} />
 
       {/* Top Navigation Bar — Stationary, identical structure across all screen sizes, zero hamburger menu */}
-      <header className="no-select-ui relative z-30 w-full max-w-[1640px] mx-auto px-2.5 min-[360px]:px-3.5 sm:px-8 lg:px-14 pt-[max(0.65rem,env(safe-area-inset-top))] sm:pt-5 pb-1.5 sm:pb-2 flex items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-8 min-w-0">
+      <header className="no-select-ui relative z-30 w-full max-w-[1640px] mx-auto px-3 min-[390px]:px-4 sm:px-8 lg:px-14 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-5 pb-2 flex items-center justify-between gap-1.5 min-[390px]:gap-2.5 sm:gap-8 min-w-0">
         {/* Zone 1: Restaurant Brand Lockup */}
         <a
           href="#top"
@@ -116,7 +112,7 @@ export default function App() {
         {/* Zone 2: Clean Single-Line Text Navigation Links (preserved across desktop & mobile) */}
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-[clamp(8px,2.5vw,28px)] text-[clamp(9.5px,2.7vw,13px)] sm:text-[13px] font-semibold text-[#FFFFFF] drop-shadow-[0_1px_8px_rgba(16,3,7,0.75)] min-w-0"
+          className="flex items-center gap-2 min-[360px]:gap-2.5 min-[410px]:gap-4 sm:gap-7 text-[10px] min-[375px]:text-[11px] min-[410px]:text-[12px] sm:text-[13px] font-semibold text-[#FFFFFF] drop-shadow-[0_1px_8px_rgba(16,3,7,0.75)] min-w-0"
         >
           <button
             type="button"
@@ -149,20 +145,20 @@ export default function App() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2 min-[360px]:px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-sm bg-gradient-to-b from-[#D42140] to-[#AD1731] hover:from-[#E32849] hover:to-[#BF1B37] text-[#FFFFFF] border border-[#F0CF88]/65 text-[clamp(9.5px,2.6vw,12px)] sm:text-xs font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_18px_rgba(18,3,7,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0CF88]"
+            className="inline-flex items-center gap-1.5 px-2 min-[375px]:px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-sm bg-gradient-to-b from-[#D42140] to-[#AD1731] hover:from-[#E32849] hover:to-[#BF1B37] text-[#FFFFFF] border border-[#F0CF88]/65 text-[10px] min-[375px]:text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_18px_rgba(18,3,7,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0CF88]"
           >
             <span>Order Now</span>
           </a>
         </div>
       </header>
 
-      {/* Hero Foreground Content — Stationary typography, CTAs, and contact info */}
+      {/* Hero Foreground Content — Grouped bottom-left directly over the hero across all devices */}
       <section
         aria-label="Appetite Restaurant Hero"
-        className={`relative z-30 w-full max-w-[1640px] mx-auto px-3.5 min-[360px]:px-4 sm:px-8 lg:px-14 ${
+        className={`relative z-30 w-full max-w-[1640px] mx-auto px-4 min-[390px]:px-5 sm:px-8 lg:px-14 ${
           isCompactLandscape
-            ? 'pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1'
-            : 'pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-9 lg:pb-12 pt-2'
+            ? 'pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-1'
+            : 'pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-9 lg:pb-12 pt-2'
         } flex flex-col justify-end mt-auto`}
       >
         {/* Primary Editorial Column */}
@@ -172,7 +168,7 @@ export default function App() {
             className={`no-select-ui font-bold tracking-[0.04em] text-[#FFFFFF] uppercase leading-[1.04] text-balance drop-shadow-[0_2px_14px_rgba(14,2,6,0.75)] ${
               isCompactLandscape
                 ? 'text-xl sm:text-2xl'
-                : 'text-[clamp(1.45rem,4.4vw,3.85rem)]'
+                : 'text-[clamp(1.65rem,4.4vw,3.85rem)]'
             }`}
             style={{ fontFamily: 'var(--font-display)' }}
           >
@@ -184,7 +180,7 @@ export default function App() {
             className={`no-select-ui italic font-semibold text-[#FFF2D8] leading-tight drop-shadow-[0_2px_10px_rgba(14,2,6,0.7)] ${
               isCompactLandscape
                 ? 'text-sm sm:text-base mt-0.5'
-                : 'text-[clamp(1.0625rem,2.15vw,1.8rem)] mt-1 sm:mt-1.5'
+                : 'text-[clamp(1.125rem,2.15vw,1.8rem)] mt-1 sm:mt-1.5'
             }`}
             style={{ fontFamily: 'var(--font-display)' }}
           >
@@ -196,7 +192,7 @@ export default function App() {
             className={`no-select-ui text-[#FFFBF5] font-medium leading-relaxed max-w-xl drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)] ${
               isCompactLandscape
                 ? 'text-xs mt-1 line-clamp-1'
-                : 'text-[13px] sm:text-[15.5px] mt-1.5 sm:mt-3.5'
+                : 'text-[13.5px] sm:text-[15.5px] mt-1.5 sm:mt-3.5'
             }`}
           >
             &ldquo;Craving something delicious and satisfying? We&apos;ve got you covered!&rdquo;
@@ -204,16 +200,16 @@ export default function App() {
 
           {/* Primary & Secondary Action Buttons */}
           <div
-            className={`no-select-ui flex flex-wrap items-center gap-2 sm:gap-3.5 ${
-              isCompactLandscape ? 'mt-2' : 'mt-3.5 sm:mt-6'
+            className={`no-select-ui flex flex-wrap items-center gap-2.5 sm:gap-3.5 ${
+              isCompactLandscape ? 'mt-2' : 'mt-4 sm:mt-6'
             }`}
           >
             <button
               type="button"
               onClick={advanceSlideshow}
-              className={`no-select-ui inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 ${
+              className={`no-select-ui inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 ${
                 isCompactLandscape ? 'min-h-[40px]' : 'min-h-[44px] sm:min-h-[46px]'
-              } rounded-sm bg-gradient-to-b from-[#DC2646] to-[#B01632] hover:from-[#EE2F51] hover:to-[#C41C3A] text-[#FFFFFF] border border-[#F2D18B]/70 text-[12px] sm:text-sm font-semibold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_rgba(18,3,7,0.42)] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0CF88]`}
+              } rounded-sm bg-gradient-to-b from-[#DC2646] to-[#B01632] hover:from-[#EE2F51] hover:to-[#C41C3A] text-[#FFFFFF] border border-[#F2D18B]/70 text-[12.5px] sm:text-sm font-semibold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_rgba(18,3,7,0.42)] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0CF88]`}
             >
               <span>Explore Our Menu</span>
               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFF2D8] shrink-0" aria-hidden="true" />
@@ -223,9 +219,9 @@ export default function App() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`no-select-ui inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 ${
+              className={`no-select-ui inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4.5 sm:px-6 ${
                 isCompactLandscape ? 'min-h-[40px]' : 'min-h-[44px] sm:min-h-[46px]'
-              } rounded-sm bg-gradient-to-b from-[#1AA650] via-[#158C42] to-[#0F7335] hover:from-[#1FB85A] hover:to-[#13853E] text-[#FFFFFF] border border-[#7CEEA6]/75 text-[12px] sm:text-sm font-semibold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_10px_28px_rgba(6,34,16,0.52)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7CEEA6]`}
+              } rounded-sm bg-gradient-to-b from-[#1AA650] via-[#158C42] to-[#0F7335] hover:from-[#1FB85A] hover:to-[#13853E] text-[#FFFFFF] border border-[#7CEEA6]/75 text-[12.5px] sm:text-sm font-semibold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_10px_28px_rgba(6,34,16,0.52)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7CEEA6]`}
             >
               <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
               <span>Order Now on WhatsApp</span>
@@ -235,8 +231,8 @@ export default function App() {
           {/* Stationary Location & Call/WhatsApp Details */}
           <div
             className={`no-select-ui ${
-              isCompactLandscape ? 'mt-2 pt-1.5' : 'mt-3.5 sm:mt-6 pt-2.5 sm:pt-4'
-            } border-t border-[#FAF5EE]/30 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-x-6 sm:gap-y-1.5 text-[11.5px] sm:text-[13px] font-medium text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]`}
+              isCompactLandscape ? 'mt-2 pt-1.5' : 'mt-4 sm:mt-6 pt-3 sm:pt-4'
+            } border-t border-[#FAF5EE]/30 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-x-6 sm:gap-y-1.5 text-[12px] sm:text-[13px] font-medium text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]`}
           >
             <a
               href={MAPS_URL}

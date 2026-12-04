@@ -4,7 +4,6 @@ import { DISH_SLIDES, DishSlide } from '../data/dishes';
 interface HeroSlideshowProps {
   activeIndex: number;
   isPortrait: boolean;
-  isUltraWide: boolean;
 }
 
 interface SlideTransitionState {
@@ -16,13 +15,12 @@ interface SlideTransitionState {
 const DESKTOP_VIGNETTE_GRADIENT =
   'radial-gradient(ellipse 76% 74% at 55% 48%, rgba(26,5,10,0) 40%, rgba(50,8,19,0.20) 60%, rgba(34,6,14,0.46) 78%, rgba(16,4,8,0.68) 93%, rgba(11,3,6,0.78) 100%)';
 
-const PORTRAIT_STAGE_VIGNETTE_GRADIENT =
-  'radial-gradient(ellipse 80% 76% at 50% 48%, rgba(26,5,10,0) 42%, rgba(50,8,19,0.22) 64%, rgba(30,5,12,0.48) 84%, rgba(14,4,7,0.68) 100%)';
+const PORTRAIT_VIGNETTE_GRADIENT =
+  'radial-gradient(ellipse 84% 74% at 50% 42%, rgba(26,5,10,0) 36%, rgba(50,8,19,0.20) 58%, rgba(34,6,14,0.46) 78%, rgba(16,4,8,0.70) 100%)';
 
 export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
   activeIndex,
   isPortrait,
-  isUltraWide,
 }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [readyImages, setReadyImages] = useState<Record<number, boolean>>({ 0: true });
@@ -104,75 +102,8 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
     const zoomClass = isVisible ? 'hero-zoom-active' : '';
 
-    if (isPortrait) {
-      // Portrait mobile, foldable & portrait iPad intelligent fitting:
-      // Subtle blurred extension of the exact same photograph fills the outer frame,
-      // while the sharp foreground image keeps its exact 16:9 ratio (never cropped or zoomed excessively).
-      return (
-        <div className="relative w-full h-full bg-[#360915] overflow-hidden">
-          <img
-            src={slide.image}
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            loading="eager"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-75 brightness-95 saturate-110"
-          />
-          <div className="relative z-10 w-full pt-[calc(52px+env(safe-area-inset-top))] sm:pt-[64px] px-0 flex justify-center">
-            <div className="relative w-[min(100%,calc(38dvh*1.7778))] aspect-video overflow-hidden shadow-[0_14px_36px_rgba(30,4,10,0.45)] border-y border-[#D4AF6A]/30">
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                referrerPolicy="no-referrer"
-                loading="eager"
-                decoding={index === 0 ? 'sync' : 'async'}
-                fetchPriority={index === 0 && isCurrent ? 'high' : 'auto'}
-                onError={() => markFailed(slide.id)}
-                className={`hero-food-image w-full h-full object-cover object-center transform-gpu brightness-[1.06] contrast-[1.045] saturate-[1.07] ${zoomClass}`}
-              />
-              {/* Non-destructive cinematic burgundy edge vignette over the foreground frame */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{ background: PORTRAIT_STAGE_VIGNETTE_GRADIENT }}
-              />
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    if (isUltraWide) {
-      // Ultra-wide monitor fitting (> 21:9): avoid vertical slicing by pairing crisp centered 16:9 with subtle blurred extension
-      return (
-        <div className="relative w-full h-full bg-[#360915] overflow-hidden flex items-center justify-center">
-          <img
-            src={slide.image}
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            loading="eager"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-75 brightness-95 saturate-110"
-          />
-          <div className="relative z-10 h-full aspect-video max-w-full overflow-hidden">
-            <img
-              src={slide.image}
-              alt={slide.alt}
-              referrerPolicy="no-referrer"
-              loading="eager"
-              decoding={index === 0 ? 'sync' : 'async'}
-              fetchPriority={index === 0 && isCurrent ? 'high' : 'auto'}
-              onError={() => markFailed(slide.id)}
-              className={`hero-food-image w-full h-full object-cover object-center transform-gpu brightness-[1.06] contrast-[1.045] saturate-[1.07] ${zoomClass}`}
-            />
-          </div>
-        </div>
-      );
-    }
-
-    // Standard desktop, laptop & landscape tablet fitting: full-bleed 16:9 original food photography
+    // Unified full-screen hero food presentation across mobile, tablet, laptop, and desktop.
+    // On portrait screens, object-[50%_42%] frames the central plated dish cleanly above the bottom-left messaging.
     return (
       <div className="relative w-full h-full bg-[#360915] overflow-hidden">
         <img
@@ -183,7 +114,9 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
           decoding={index === 0 ? 'sync' : 'async'}
           fetchPriority={index === 0 && isCurrent ? 'high' : 'auto'}
           onError={() => markFailed(slide.id)}
-          className={`hero-food-image w-full h-full object-cover object-center transform-gpu brightness-[1.06] contrast-[1.045] saturate-[1.07] ${zoomClass}`}
+          className={`hero-food-image w-full h-full object-cover ${
+            isPortrait ? 'object-[50%_42%]' : 'object-center'
+          } brightness-[1.05] contrast-[1.03] saturate-[1.05] ${zoomClass}`}
         />
       </div>
     );
@@ -207,7 +140,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
         if (isCurrent) {
           layerClasses =
             slideState.transitionCount > 0
-              ? `z-20 hero-reveal-${revealVariant} will-change-[opacity,transform,clip-path]`
+              ? `z-20 hero-reveal-${revealVariant} will-change-[opacity,transform]`
               : 'opacity-100 z-20';
         } else if (isPrevious) {
           layerClasses = 'opacity-100 z-10 pointer-events-none';
@@ -233,23 +166,20 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
         />
       )}
 
-      {/* Non-destructive outer cinematic burgundy & charcoal vignette + measured readability scrims */}
+      {/* Non-destructive outer cinematic burgundy & charcoal vignette + unified readability scrims */}
       {isPortrait ? (
         <>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-[25]"
-            style={{
-              background:
-                'radial-gradient(ellipse 88% 78% at 50% 42%, rgba(26,5,10,0) 42%, rgba(44,6,15,0.28) 70%, rgba(16,4,8,0.62) 100%)',
-            }}
+            style={{ background: PORTRAIT_VIGNETTE_GRADIENT }}
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-[25]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(58,9,20,0.46) 0%, rgba(58,9,20,0.0) 16%, rgba(58,9,20,0.0) 44%, rgba(68,10,24,0.84) 55%, rgba(44,6,15,0.92) 100%)',
+                'linear-gradient(180deg, rgba(52,8,18,0.48) 0%, rgba(52,8,18,0.0) 16%, rgba(52,8,18,0.0) 48%, rgba(62,9,21,0.52) 68%, rgba(44,6,15,0.82) 100%)',
             }}
           />
         </>
