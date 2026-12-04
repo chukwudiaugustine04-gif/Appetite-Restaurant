@@ -172,11 +172,11 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
   const containerPositionClasses = isCompactLandscape
     ? 'absolute inset-0'
-    : 'absolute top-0 inset-x-0 h-[clamp(535px,86dvh,790px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
+    : 'absolute top-0 inset-x-0 h-[clamp(465px,87dvh,805px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
 
   const mobileStageClasses = isCompactLandscape
     ? 'absolute inset-0'
-    : 'absolute inset-x-0 top-[24px] h-[78%] md:inset-0 md:h-full mobile-hero-fade-mask overflow-hidden';
+    : 'absolute inset-x-0 top-[18px] h-[85%] md:inset-0 md:h-full mobile-hero-fade-mask overflow-hidden';
 
   return (
     <div
@@ -241,10 +241,10 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 inset-x-0 h-[46%]"
+            className="absolute bottom-0 inset-x-0 h-[44%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(44,7,17,0) 0%, rgba(44,7,17,0.38) 38%, rgba(52,8,19,0.84) 74%, #360915 100%)',
+                'linear-gradient(180deg, rgba(44,7,17,0) 0%, rgba(44,7,17,0.34) 38%, rgba(52,8,19,0.78) 74%, #360915 100%)',
             }}
           />
         </div>

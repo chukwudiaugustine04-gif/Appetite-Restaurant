@@ -134,7 +134,7 @@ export default function App() {
       {!isCompactLandscape && (
         <>
           <header
-            className={`no-select-ui md:hidden fixed top-[2px] inset-x-0 z-50 px-3.5 min-[390px]:px-4 pt-[max(0.45rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-2 border-b transition-colors duration-200 ${
+            className={`no-select-ui md:hidden fixed top-[2px] inset-x-0 z-50 px-3 min-[360px]:px-3.5 min-[390px]:px-4 pt-[max(0.45rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-2 border-b transition-colors duration-200 ${
               mobileMenuOpen
                 ? 'bg-[#320814]/96 border-[#D4AF6A]/25 backdrop-blur-lg'
                 : 'bg-[#320814]/86 border-[#D4AF6A]/18 backdrop-blur-md'
@@ -303,12 +303,12 @@ export default function App() {
             : 'flex flex-col flex-1 md:flex-initial justify-start md:justify-end md:mt-auto px-3 min-[375px]:px-4 min-[390px]:px-5 sm:px-8 lg:px-14 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-9 lg:pb-12'
         }`}
       >
-        {/* Mobile: Centred Hero Block positioned lower inside expanded 83dvh hero; Desktop: Bottom-left Editorial Column */}
+        {/* Mobile: Centred Hero Block keeping exact tall-phone position while scaling gracefully on shorter phones; Desktop: Bottom-left Editorial Column */}
         <div
           className={`w-full ${
             isCompactLandscape
               ? 'max-w-[660px] flex flex-col'
-              : 'min-h-[clamp(520px,83dvh,760px)] pt-16 pb-6 flex flex-col justify-end items-center text-center md:min-h-0 md:pt-0 md:pb-0 md:max-w-[660px] md:items-start md:text-left'
+              : 'min-h-[clamp(440px,83dvh,760px)] pt-16 pb-6 flex flex-col justify-end items-center text-center md:min-h-0 md:pt-0 md:pb-0 md:max-w-[660px] md:items-start md:text-left'
           }`}
         >
           {/* Restaurant Name */}
@@ -399,7 +399,7 @@ export default function App() {
           className={`no-select-ui w-full ${
             isCompactLandscape
               ? 'max-w-[660px] mt-2 pt-1.5 border-t border-[#FAF5EE]/30 flex flex-row flex-wrap items-center gap-x-6 gap-y-1 text-[12px] font-medium text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]'
-              : 'md:max-w-[660px] pt-3.5 pb-4 md:mt-6 md:pt-4 md:pb-0 md:border-t md:border-[#FAF5EE]/30 font-medium text-[#FAF5EE] md:text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]'
+              : 'max-w-[520px] mx-auto md:mx-0 md:max-w-[660px] pt-3.5 pb-4 md:mt-6 md:pt-4 md:pb-0 md:border-t md:border-[#FAF5EE]/30 font-medium text-[#FAF5EE] md:text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]'
           }`}
         >
           {/* Subtle Horizontal Gold/Burgundy Divider on Mobile */}
