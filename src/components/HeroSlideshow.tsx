@@ -16,7 +16,7 @@ const DESKTOP_VIGNETTE_GRADIENT =
   'radial-gradient(ellipse 76% 74% at 55% 48%, rgba(28,6,12,0) 42%, rgba(52,9,20,0.18) 62%, rgba(34,6,14,0.42) 80%, rgba(18,4,9,0.62) 94%, rgba(12,3,6,0.72) 100%)';
 
 const MOBILE_VIGNETTE_GRADIENT =
-  'radial-gradient(ellipse 84% 78% at 50% 48%, rgba(28,6,12,0) 45%, rgba(56,11,23,0.18) 70%, rgba(24,5,11,0.44) 100%)';
+  'radial-gradient(ellipse 88% 82% at 50% 42%, rgba(26,5,11,0) 48%, rgba(44,7,17,0.18) 76%, rgba(22,4,9,0.38) 100%)';
 
 export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
   activeIndex,
@@ -150,7 +150,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
     const zoomClass = isVisible ? 'hero-zoom-active' : '';
 
     return (
-      <div className="relative w-full h-full bg-[#360A16] overflow-hidden">
+      <div className="relative w-full h-full bg-[#360915] overflow-hidden">
         <img
           src={slide.image}
           alt={slide.alt}
@@ -172,11 +172,11 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
   const containerPositionClasses = isCompactLandscape
     ? 'absolute inset-0'
-    : 'absolute top-0 inset-x-0 h-[clamp(340px,62dvh,560px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
+    : 'absolute top-0 inset-x-0 h-[clamp(430px,68dvh,630px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
 
   return (
     <div
-      className={`${containerPositionClasses} bg-[#360A16] overflow-hidden select-none no-select-ui`}
+      className={`${containerPositionClasses} bg-[#360915] overflow-hidden select-none no-select-ui`}
       aria-live="off"
     >
       {DISH_SLIDES.map((slide, index) => {
@@ -217,7 +217,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
         />
       )}
 
-      {/* Mobile Vignette & Gradual Multi-Stop Blend into Editorial Hero Canvas */}
+      {/* Mobile Subtle Readability Gradient & Natural Burgundy Transition */}
       {!isCompactLandscape && (
         <div className="md:hidden pointer-events-none absolute inset-0 z-[25]">
           <div
@@ -227,18 +227,18 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
           />
           <div
             aria-hidden="true"
-            className="absolute top-0 inset-x-0 h-20"
+            className="absolute top-0 inset-x-0 h-16"
             style={{
               background:
-                'linear-gradient(180deg, rgba(26,5,11,0.62) 0%, rgba(26,5,11,0.16) 62%, rgba(26,5,11,0) 100%)',
+                'linear-gradient(180deg, rgba(28,5,12,0.46) 0%, rgba(28,5,12,0.12) 65%, rgba(28,5,12,0) 100%)',
             }}
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 inset-x-0 h-[56%]"
+            className="absolute bottom-0 inset-x-0 h-[58%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(54,10,22,0) 0%, rgba(54,10,22,0.18) 28%, rgba(54,10,22,0.58) 58%, rgba(54,10,22,0.92) 84%, #360A16 100%)',
+                'linear-gradient(180deg, rgba(48,8,19,0) 0%, rgba(44,7,17,0.42) 38%, rgba(52,8,19,0.84) 76%, #360915 100%)',
             }}
           />
         </div>
