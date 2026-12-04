@@ -1,0 +1,6 @@
+{
+  "name": "Appetite Restaurant",
+  "description": "Appetite Restaurant — Thrill Your Taste Buds! Fine Nigerian and international dining in GRA Phase 2, Port Harcourt City.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
