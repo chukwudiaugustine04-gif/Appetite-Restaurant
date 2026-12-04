@@ -303,12 +303,12 @@ export default function App() {
             : 'flex flex-col flex-1 md:flex-initial justify-start md:justify-end md:mt-auto px-3 min-[375px]:px-4 min-[390px]:px-5 sm:px-8 lg:px-14 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-9 lg:pb-12'
         }`}
       >
-        {/* Mobile: Centred Hero Block inside 68dvh food hero; Desktop: Bottom-left Editorial Column */}
+        {/* Mobile: Centred Hero Block positioned slightly lower inside elongated 75dvh hero; Desktop: Bottom-left Editorial Column */}
         <div
           className={`w-full ${
             isCompactLandscape
               ? 'max-w-[660px] flex flex-col'
-              : 'min-h-[clamp(430px,68dvh,630px)] pt-14 pb-5 flex flex-col justify-end items-center text-center md:min-h-0 md:pt-0 md:pb-0 md:max-w-[660px] md:items-start md:text-left'
+              : 'min-h-[clamp(475px,75dvh,680px)] pt-16 pb-5 flex flex-col justify-end items-center text-center md:min-h-0 md:pt-0 md:pb-0 md:max-w-[660px] md:items-start md:text-left'
           }`}
         >
           {/* Restaurant Name */}
@@ -328,7 +328,7 @@ export default function App() {
             className={`no-select-ui italic font-semibold text-[#ECC778] md:text-[#FFF2D8] leading-tight drop-shadow-[0_2px_10px_rgba(14,2,6,0.8)] ${
               isCompactLandscape
                 ? 'text-sm sm:text-base mt-0.5'
-                : 'text-[clamp(1.1rem,4.3vw,1.35rem)] md:text-[clamp(1.25rem,2.15vw,1.8rem)] mt-1 md:mt-1.5'
+                : 'text-[clamp(1.1rem,4.3vw,1.35rem)] md:text-[clamp(1.25rem,2.15vw,1.8rem)] mt-1.5 md:mt-1.5'
             }`}
             style={{ fontFamily: 'var(--font-display)' }}
           >
@@ -340,7 +340,7 @@ export default function App() {
             className={`no-select-ui text-[#FAF5EE] md:text-[#FFFBF5] font-normal md:font-medium leading-[1.48] md:leading-relaxed max-w-[34ch] sm:max-w-xl drop-shadow-[0_1px_8px_rgba(14,2,6,0.8)] ${
               isCompactLandscape
                 ? 'text-xs mt-1 line-clamp-1'
-                : 'text-[13px] min-[390px]:text-[13.5px] md:text-[15.5px] mt-2 md:mt-3.5 px-1 md:px-0'
+                : 'text-[13px] min-[390px]:text-[13.5px] md:text-[15.5px] mt-2.5 md:mt-3.5 px-1 md:px-0'
             }`}
           >
             &ldquo;Craving something delicious and satisfying? We&apos;ve got you covered!&rdquo;
@@ -351,7 +351,7 @@ export default function App() {
             className={`no-select-ui flex items-center ${
               isCompactLandscape
                 ? 'flex-wrap gap-2.5 mt-2'
-                : 'flex-nowrap md:flex-wrap justify-center md:justify-start gap-1.5 min-[375px]:gap-2 min-[390px]:gap-2.5 md:gap-3.5 mt-4 md:mt-6 max-w-full'
+                : 'flex-nowrap md:flex-wrap justify-center md:justify-start gap-1.5 min-[375px]:gap-2 min-[390px]:gap-2.5 md:gap-3.5 mt-4.5 md:mt-6 max-w-full'
             }`}
           >
             <button
@@ -399,14 +399,14 @@ export default function App() {
           className={`no-select-ui w-full ${
             isCompactLandscape
               ? 'max-w-[660px] mt-2 pt-1.5 border-t border-[#FAF5EE]/30 flex flex-row flex-wrap items-center gap-x-6 gap-y-1 text-[12px] font-medium text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]'
-              : 'md:max-w-[660px] pt-4 pb-2 md:mt-6 md:pt-4 md:pb-0 md:border-t md:border-[#FAF5EE]/30 font-medium text-[#FAF5EE] md:text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]'
+              : 'md:max-w-[660px] pt-3 pb-2 md:mt-6 md:pt-4 md:pb-0 md:border-t md:border-[#FAF5EE]/30 font-medium text-[#FAF5EE] md:text-[#FFFBF5] drop-shadow-[0_1px_8px_rgba(14,2,6,0.75)]'
           }`}
         >
           {/* Subtle Horizontal Gold/Burgundy Divider on Mobile */}
           {!isCompactLandscape && (
             <div
               aria-hidden="true"
-              className="md:hidden w-full h-px mb-4 bg-gradient-to-r from-[#531022]/30 via-[#D4AF6A]/55 to-[#531022]/30"
+              className="md:hidden w-full h-px mb-3.5 bg-gradient-to-r from-[#531022]/30 via-[#D4AF6A]/55 to-[#531022]/30"
             />
           )}
 
