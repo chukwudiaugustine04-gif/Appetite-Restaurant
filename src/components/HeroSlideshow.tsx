@@ -152,7 +152,9 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
     return (
       <div
         className={`relative w-full ${
-          isCompactLandscape ? 'h-full' : 'h-[88%] md:h-full mobile-hero-fade-mask'
+          isCompactLandscape
+            ? 'h-full'
+            : 'top-[24px] h-[72%] md:top-0 md:h-full mobile-hero-fade-mask'
         } bg-[#360915] overflow-hidden`}
       >
         <img
@@ -176,7 +178,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
   const containerPositionClasses = isCompactLandscape
     ? 'absolute inset-0'
-    : 'absolute top-0 inset-x-0 h-[clamp(475px,75dvh,680px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
+    : 'absolute top-0 inset-x-0 h-[clamp(520px,83dvh,760px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
 
   return (
     <div
@@ -239,10 +241,10 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 inset-x-0 h-[56%]"
+            className="absolute bottom-0 inset-x-0 h-[50%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(44,7,17,0) 0%, rgba(44,7,17,0.44) 34%, rgba(52,8,19,0.88) 72%, #360915 100%)',
+                'linear-gradient(180deg, rgba(44,7,17,0) 0%, rgba(44,7,17,0.42) 34%, rgba(52,8,19,0.88) 70%, #360915 100%)',
             }}
           />
         </div>
