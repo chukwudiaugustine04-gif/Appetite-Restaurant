@@ -30,15 +30,6 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-
-  @media (min-width: 768px) and (min-height: 520px) {
-    html,
-    body,
-    #root {
-      height: 100%;
-      overflow: hidden;
-    }
-  }
 }
 
 .hero-food-image {
