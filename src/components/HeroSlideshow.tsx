@@ -150,7 +150,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
     const zoomClass = isVisible ? 'hero-zoom-active' : '';
 
     return (
-      <div className="relative w-full h-full bg-[#3D0D1A] overflow-hidden">
+      <div className="relative w-full h-full bg-[#360A16] overflow-hidden">
         <img
           src={slide.image}
           alt={slide.alt}
@@ -172,11 +172,11 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
   const containerPositionClasses = isCompactLandscape
     ? 'absolute inset-0'
-    : 'relative w-full h-[46dvh] min-[390px]:h-[48dvh] min-h-[250px] max-h-[420px] sm:max-h-[480px] md:max-h-none md:min-h-0 md:h-full md:absolute md:inset-0 shrink-0';
+    : 'absolute top-0 inset-x-0 h-[clamp(340px,62dvh,560px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
 
   return (
     <div
-      className={`${containerPositionClasses} bg-[#3D0D1A] overflow-hidden select-none no-select-ui`}
+      className={`${containerPositionClasses} bg-[#360A16] overflow-hidden select-none no-select-ui`}
       aria-live="off"
     >
       {DISH_SLIDES.map((slide, index) => {
@@ -217,7 +217,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
         />
       )}
 
-      {/* Mobile Vignette & Seamless Feathered Blend into Editorial Burgundy Surface */}
+      {/* Mobile Vignette & Gradual Multi-Stop Blend into Editorial Hero Canvas */}
       {!isCompactLandscape && (
         <div className="md:hidden pointer-events-none absolute inset-0 z-[25]">
           <div
@@ -230,15 +230,15 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
             className="absolute top-0 inset-x-0 h-20"
             style={{
               background:
-                'linear-gradient(180deg, rgba(28,6,12,0.58) 0%, rgba(28,6,12,0.18) 60%, rgba(28,6,12,0) 100%)',
+                'linear-gradient(180deg, rgba(26,5,11,0.62) 0%, rgba(26,5,11,0.16) 62%, rgba(26,5,11,0) 100%)',
             }}
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 inset-x-0 h-[44%]"
+            className="absolute bottom-0 inset-x-0 h-[56%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(61,13,26,0) 0%, rgba(61,13,26,0.34) 44%, rgba(61,13,26,0.82) 78%, #3D0D1A 100%)',
+                'linear-gradient(180deg, rgba(54,10,22,0) 0%, rgba(54,10,22,0.18) 28%, rgba(54,10,22,0.58) 58%, rgba(54,10,22,0.92) 84%, #360A16 100%)',
             }}
           />
         </div>
