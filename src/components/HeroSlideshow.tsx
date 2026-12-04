@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DISH_SLIDES, DishSlide } from '../data/dishes';
 
 interface HeroSlideshowProps {
   activeIndex: number;
-  isPortrait: boolean;
+  isCompactLandscape: boolean;
 }
 
 interface SlideTransitionState {
@@ -13,61 +13,108 @@ interface SlideTransitionState {
 }
 
 const DESKTOP_VIGNETTE_GRADIENT =
-  'radial-gradient(ellipse 76% 74% at 55% 48%, rgba(26,5,10,0) 40%, rgba(50,8,19,0.20) 60%, rgba(34,6,14,0.46) 78%, rgba(16,4,8,0.68) 93%, rgba(11,3,6,0.78) 100%)';
+  'radial-gradient(ellipse 76% 74% at 55% 48%, rgba(28,6,12,0) 42%, rgba(52,9,20,0.18) 62%, rgba(34,6,14,0.42) 80%, rgba(18,4,9,0.62) 94%, rgba(12,3,6,0.72) 100%)';
 
-const PORTRAIT_VIGNETTE_GRADIENT =
-  'radial-gradient(ellipse 84% 74% at 50% 42%, rgba(26,5,10,0) 36%, rgba(50,8,19,0.20) 58%, rgba(34,6,14,0.46) 78%, rgba(16,4,8,0.70) 100%)';
+const MOBILE_VIGNETTE_GRADIENT =
+  'radial-gradient(ellipse 84% 78% at 50% 48%, rgba(28,6,12,0) 45%, rgba(56,11,23,0.18) 70%, rgba(24,5,11,0.44) 100%)';
 
 export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
   activeIndex,
-  isPortrait,
+  isCompactLandscape,
 }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [readyImages, setReadyImages] = useState<Record<number, boolean>>({ 0: true });
+  const startedPreloadRef = useRef<Record<number, boolean>>({});
   const [slideState, setSlideState] = useState<SlideTransitionState>({
     current: activeIndex,
     previous: null,
     transitionCount: 0,
   });
 
-  // Preload and decode all eight original high-resolution photographs before transitions begin
-  useEffect(() => {
-    let cancelled = false;
+  const preloadSlide = (index: number, onDone?: () => void) => {
+    if (startedPreloadRef.current[index]) {
+      onDone?.();
+      return;
+    }
+    startedPreloadRef.current[index] = true;
 
-    DISH_SLIDES.forEach((slide, index) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = slide.image;
+    const slide = DISH_SLIDES[index];
+    if (!slide) {
+      onDone?.();
+      return;
+    }
 
-      const markReady = () => {
-        if (cancelled) return;
-        setReadyImages((prev) => (prev[index] ? prev : { ...prev, [index]: true }));
-      };
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = slide.image;
 
-      if (img.complete) {
+    let finished = false;
+    const markReady = () => {
+      if (finished) return;
+      finished = true;
+      setReadyImages((prev) => (prev[index] ? prev : { ...prev, [index]: true }));
+      onDone?.();
+    };
+
+    if (img.complete) {
+      if (typeof img.decode === 'function') {
+        img.decode().then(markReady, markReady);
+      } else {
+        markReady();
+      }
+    } else {
+      img.onload = () => {
         if (typeof img.decode === 'function') {
           img.decode().then(markReady, markReady);
         } else {
           markReady();
         }
-      } else {
-        img.onload = () => {
-          if (typeof img.decode === 'function') {
-            img.decode().then(markReady, markReady);
-          } else {
-            markReady();
+      };
+      img.onerror = markReady;
+    }
+  };
+
+  // Prioritize Slide 0 first, then gently preload the rest so mobile initial load stays snappy
+  useEffect(() => {
+    let cancelled = false;
+    let backgroundTimer: number | undefined;
+
+    preloadSlide(0, () => {
+      if (cancelled) return;
+      preloadSlide(1);
+      preloadSlide(2);
+
+      let cursor = 3;
+      const loadRemaining = () => {
+        if (cancelled || cursor >= DISH_SLIDES.length) return;
+        const idx = cursor++;
+        preloadSlide(idx, () => {
+          if (!cancelled) {
+            backgroundTimer = window.setTimeout(loadRemaining, 160);
           }
-        };
-        img.onerror = markReady;
-      }
+        });
+      };
+
+      backgroundTimer = window.setTimeout(loadRemaining, 220);
     });
 
     return () => {
       cancelled = true;
+      if (backgroundTimer !== undefined) {
+        window.clearTimeout(backgroundTimer);
+      }
     };
   }, []);
 
-  // Only start the visual transition once the incoming photograph is loaded and ready
+  // Ensure the active slide and next two upcoming slides are always preloaded immediately
+  useEffect(() => {
+    const total = DISH_SLIDES.length;
+    preloadSlide(activeIndex);
+    preloadSlide((activeIndex + 1) % total);
+    preloadSlide((activeIndex + 2) % total);
+  }, [activeIndex]);
+
+  // Only start the visual transition once the incoming photograph is loaded and decoded
   useEffect(() => {
     if (!readyImages[activeIndex]) return;
 
@@ -95,17 +142,15 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
       return (
         <div
           aria-hidden="true"
-          className="w-full h-full bg-[radial-gradient(circle_at_64%_46%,#8B1832_0%,#530D1E_54%,#2E0711_100%)]"
+          className="w-full h-full bg-[radial-gradient(circle_at_60%_46%,#8E1A35_0%,#530D1E_54%,#320813_100%)]"
         />
       );
     }
 
     const zoomClass = isVisible ? 'hero-zoom-active' : '';
 
-    // Unified full-screen hero food presentation across mobile, tablet, laptop, and desktop.
-    // On portrait screens, object-[50%_42%] frames the central plated dish cleanly above the bottom-left messaging.
     return (
-      <div className="relative w-full h-full bg-[#360915] overflow-hidden">
+      <div className="relative w-full h-full bg-[#3D0D1A] overflow-hidden">
         <img
           src={slide.image}
           alt={slide.alt}
@@ -114,9 +159,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
           decoding={index === 0 ? 'sync' : 'async'}
           fetchPriority={index === 0 && isCurrent ? 'high' : 'auto'}
           onError={() => markFailed(slide.id)}
-          className={`hero-food-image w-full h-full object-cover ${
-            isPortrait ? 'object-[50%_42%]' : 'object-center'
-          } brightness-[1.05] contrast-[1.03] saturate-[1.05] ${zoomClass}`}
+          className={`hero-food-image w-full h-full object-cover object-center ${zoomClass}`}
         />
       </div>
     );
@@ -125,16 +168,24 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
   const revealVariant = slideState.transitionCount % 4;
   const sweepClass =
     slideState.transitionCount % 2 === 0 ? 'hero-light-sweep-ltr' : 'hero-light-sweep-rtl';
+  const nextIndex = (slideState.current + 1) % DISH_SLIDES.length;
+
+  const containerPositionClasses = isCompactLandscape
+    ? 'absolute inset-0'
+    : 'relative w-full h-[46dvh] min-[390px]:h-[48dvh] min-h-[250px] max-h-[420px] sm:max-h-[480px] md:max-h-none md:min-h-0 md:h-full md:absolute md:inset-0 shrink-0';
 
   return (
     <div
-      className="absolute inset-0 bg-[#360915] overflow-hidden select-none no-select-ui"
+      className={`${containerPositionClasses} bg-[#3D0D1A] overflow-hidden select-none no-select-ui`}
       aria-live="off"
     >
       {DISH_SLIDES.map((slide, index) => {
         const isCurrent = index === slideState.current;
         const isPrevious = index === slideState.previous;
         const isVisible = isCurrent || isPrevious;
+        const shouldMount = isVisible || index === nextIndex || index === 0;
+
+        if (!shouldMount) return null;
 
         let layerClasses = 'opacity-0 z-0 pointer-events-none';
         if (isCurrent) {
@@ -166,48 +217,61 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
         />
       )}
 
-      {/* Non-destructive outer cinematic burgundy & charcoal vignette + unified readability scrims */}
-      {isPortrait ? (
-        <>
+      {/* Mobile Vignette & Seamless Feathered Blend into Editorial Burgundy Surface */}
+      {!isCompactLandscape && (
+        <div className="md:hidden pointer-events-none absolute inset-0 z-[25]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[25]"
-            style={{ background: PORTRAIT_VIGNETTE_GRADIENT }}
+            className="absolute inset-0"
+            style={{ background: MOBILE_VIGNETTE_GRADIENT }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[25]"
+            className="absolute top-0 inset-x-0 h-20"
             style={{
               background:
-                'linear-gradient(180deg, rgba(52,8,18,0.48) 0%, rgba(52,8,18,0.0) 16%, rgba(52,8,18,0.0) 48%, rgba(62,9,21,0.52) 68%, rgba(44,6,15,0.82) 100%)',
-            }}
-          />
-        </>
-      ) : (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[25]"
-            style={{ background: DESKTOP_VIGNETTE_GRADIENT }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[25]"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(64,9,22,0.84) 0%, rgba(78,12,27,0.58) 34%, rgba(64,9,22,0.14) 60%, rgba(64,9,22,0.0) 82%)',
+                'linear-gradient(180deg, rgba(28,6,12,0.58) 0%, rgba(28,6,12,0.18) 60%, rgba(28,6,12,0) 100%)',
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[25]"
+            className="absolute bottom-0 inset-x-0 h-[44%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(52,8,18,0.40) 0%, rgba(52,8,18,0.0) 16%, rgba(52,8,18,0.0) 78%, rgba(44,6,15,0.42) 100%)',
+                'linear-gradient(180deg, rgba(61,13,26,0) 0%, rgba(61,13,26,0.34) 44%, rgba(61,13,26,0.82) 78%, #3D0D1A 100%)',
             }}
           />
-        </>
+        </div>
       )}
+
+      {/* Desktop & Compact Landscape Vignette + Left Editorial Scrim */}
+      <div
+        className={`${
+          isCompactLandscape ? 'block' : 'hidden md:block'
+        } pointer-events-none absolute inset-0 z-[25]`}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: DESKTOP_VIGNETTE_GRADIENT }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(64,9,22,0.82) 0%, rgba(78,12,27,0.55) 34%, rgba(64,9,22,0.12) 60%, rgba(64,9,22,0.0) 82%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(48,8,17,0.38) 0%, rgba(48,8,17,0.0) 16%, rgba(48,8,17,0.0) 78%, rgba(40,6,14,0.40) 100%)',
+          }}
+        />
+      </div>
     </div>
   );
 };

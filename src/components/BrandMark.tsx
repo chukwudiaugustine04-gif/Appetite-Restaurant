@@ -6,7 +6,7 @@ interface BrandMarkProps {
 
 export const BrandMark: React.FC<BrandMarkProps> = ({ className = '' }) => {
   return (
-    <span className={`inline-flex items-center gap-1 min-[390px]:gap-1.5 sm:gap-2.5 whitespace-nowrap shrink-0 drop-shadow-[0_2px_8px_rgba(16,3,7,0.55)] ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 min-[375px]:gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 drop-shadow-[0_2px_8px_rgba(16,3,7,0.55)] ${className}`}>
       <svg
         width="30"
         height="30"
@@ -14,7 +14,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ className = '' }) => {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="w-4 h-4 min-[360px]:w-5 min-[360px]:h-5 sm:w-8 sm:h-8 shrink-0"
+        className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-8 sm:h-8 shrink-0"
       >
         <circle cx="18" cy="18" r="16.5" fill="#B81D38" stroke="#F0CF88" strokeWidth="1.35" />
         <circle cx="18" cy="18" r="13.5" stroke="#FFFFFF" strokeOpacity="0.42" strokeWidth="0.8" />
@@ -31,12 +31,12 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ className = '' }) => {
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className="text-[10.5px] min-[360px]:text-[11.5px] min-[400px]:text-[13px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.06em] min-[390px]:tracking-[0.1em] sm:tracking-[0.12em] text-[#FFFFFF] uppercase"
+          className="text-[13.5px] min-[375px]:text-[15px] min-[390px]:text-[16px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.09em] min-[375px]:tracking-[0.11em] sm:tracking-[0.12em] text-[#FFFFFF] uppercase"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Appetite
         </span>
-        <span className="text-[6px] min-[390px]:text-[7px] sm:text-[9px] font-semibold tracking-[0.2em] min-[390px]:tracking-[0.28em] sm:tracking-[0.32em] text-[#F0CF88] uppercase mt-0.5">
+        <span className="text-[7px] min-[375px]:text-[7.5px] min-[390px]:text-[8px] sm:text-[9px] font-semibold tracking-[0.24em] min-[375px]:tracking-[0.28em] sm:tracking-[0.32em] text-[#F0CF88] uppercase mt-0.5">
           Restaurant
         </span>
       </span>

@@ -17,11 +17,12 @@
   html,
   body,
   #root {
-    height: 100%;
+    min-height: 100%;
     width: 100%;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background-color: #360915;
     color: #FFFFFF;
     font-family: var(--font-sans);
@@ -29,11 +30,21 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
+
+  @media (min-width: 768px) and (min-height: 520px) {
+    html,
+    body,
+    #root {
+      height: 100%;
+      overflow: hidden;
+    }
+  }
 }
 
 .hero-food-image {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 /* Smooth 100% -> 103.5% cinematic push-in across 4s dwell + 900ms overlap */
