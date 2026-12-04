@@ -316,7 +316,7 @@ export default function App() {
             className={`no-select-ui font-bold text-[#FFFFFF] uppercase drop-shadow-[0_2px_12px_rgba(14,2,6,0.82)] ${
               isCompactLandscape
                 ? 'text-xl sm:text-2xl leading-[1.04] tracking-[0.04em]'
-                : 'text-[clamp(1.42rem,5.9vw,2rem)] md:text-[clamp(2.4rem,4.4vw,3.85rem)] leading-[1.08] md:leading-[1.04] tracking-[0.03em] md:tracking-[0.04em] max-w-full'
+                : 'text-[clamp(1.36rem,5.8vw,2rem)] md:text-[clamp(2.4rem,4.4vw,3.85rem)] leading-[1.08] md:leading-[1.04] tracking-[0.03em] md:tracking-[0.04em] max-w-full'
             }`}
             style={{ fontFamily: 'var(--font-display)' }}
           >
@@ -357,7 +357,7 @@ export default function App() {
             <button
               type="button"
               onClick={advanceSlideshow}
-              className={`no-select-ui inline-flex items-center justify-center gap-1 min-[375px]:gap-1.5 md:gap-2 px-2 min-[360px]:px-2.5 min-[390px]:px-3.5 md:px-5 ${
+              className={`no-select-ui inline-flex items-center justify-center gap-1 min-[375px]:gap-1.5 md:gap-2 px-2 min-[360px]:px-2.5 min-[390px]:px-3 min-[414px]:px-3.5 md:px-5 ${
                 isCompactLandscape
                   ? 'min-h-[40px] rounded-sm'
                   : 'min-h-[40px] h-[40px] md:h-auto md:min-h-[46px] rounded-lg md:rounded-sm'
@@ -372,7 +372,7 @@ export default function App() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`no-select-ui inline-flex items-center justify-center gap-1 min-[375px]:gap-1.5 md:gap-2 px-2 min-[360px]:px-2.5 min-[390px]:px-3.5 md:px-6 ${
+              className={`no-select-ui inline-flex items-center justify-center gap-1 min-[375px]:gap-1.5 md:gap-2 px-2 min-[360px]:px-2.5 min-[390px]:px-3 min-[414px]:px-3.5 md:px-6 ${
                 isCompactLandscape
                   ? 'min-h-[40px] rounded-sm'
                   : 'min-h-[40px] h-[40px] md:h-auto md:min-h-[46px] rounded-lg md:rounded-sm'

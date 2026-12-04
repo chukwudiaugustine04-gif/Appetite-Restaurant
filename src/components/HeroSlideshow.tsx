@@ -150,13 +150,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
     const zoomClass = isVisible ? 'hero-zoom-active' : '';
 
     return (
-      <div
-        className={`relative w-full ${
-          isCompactLandscape
-            ? 'h-full'
-            : 'top-[24px] h-[72%] md:top-0 md:h-full mobile-hero-fade-mask'
-        } bg-[#360915] overflow-hidden`}
-      >
+      <div className="relative w-full h-full bg-[#360915] overflow-hidden">
         <img
           src={slide.image}
           alt={slide.alt}
@@ -178,37 +172,43 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
   const containerPositionClasses = isCompactLandscape
     ? 'absolute inset-0'
-    : 'absolute top-0 inset-x-0 h-[clamp(520px,83dvh,760px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
+    : 'absolute top-0 inset-x-0 h-[clamp(535px,86dvh,790px)] md:h-full md:max-h-none md:min-h-0 md:inset-0';
+
+  const mobileStageClasses = isCompactLandscape
+    ? 'absolute inset-0'
+    : 'absolute inset-x-0 top-[24px] h-[78%] md:inset-0 md:h-full mobile-hero-fade-mask overflow-hidden';
 
   return (
     <div
       className={`${containerPositionClasses} bg-[#360915] overflow-hidden select-none no-select-ui`}
       aria-live="off"
     >
-      {DISH_SLIDES.map((slide, index) => {
-        const isCurrent = index === slideState.current;
-        const isPrevious = index === slideState.previous;
-        const isVisible = isCurrent || isPrevious;
-        const shouldMount = isVisible || index === nextIndex || index === 0;
+      <div className={mobileStageClasses}>
+        {DISH_SLIDES.map((slide, index) => {
+          const isCurrent = index === slideState.current;
+          const isPrevious = index === slideState.previous;
+          const isVisible = isCurrent || isPrevious;
+          const shouldMount = isVisible || index === nextIndex || index === 0;
 
-        if (!shouldMount) return null;
+          if (!shouldMount) return null;
 
-        let layerClasses = 'opacity-0 z-0 pointer-events-none';
-        if (isCurrent) {
-          layerClasses =
-            slideState.transitionCount > 0
-              ? `z-20 hero-reveal-${revealVariant} will-change-[opacity,transform]`
-              : 'opacity-100 z-20';
-        } else if (isPrevious) {
-          layerClasses = 'opacity-100 z-10 pointer-events-none';
-        }
+          let layerClasses = 'opacity-0 z-0 pointer-events-none';
+          if (isCurrent) {
+            layerClasses =
+              slideState.transitionCount > 0
+                ? `z-20 hero-reveal-${revealVariant} will-change-[opacity,transform]`
+                : 'opacity-100 z-20';
+          } else if (isPrevious) {
+            layerClasses = 'opacity-100 z-10 pointer-events-none';
+          }
 
-        return (
-          <div key={slide.id} className={`absolute inset-0 ${layerClasses}`}>
-            {renderDishVisual(slide, index, isCurrent, isVisible)}
-          </div>
-        );
-      })}
+          return (
+            <div key={slide.id} className={`absolute inset-0 ${layerClasses}`}>
+              {renderDishVisual(slide, index, isCurrent, isVisible)}
+            </div>
+          );
+        })}
+      </div>
 
       {/* Subtle cinematic light sweep during transitions */}
       {slideState.transitionCount > 0 && (
@@ -241,10 +241,10 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 inset-x-0 h-[50%]"
+            className="absolute bottom-0 inset-x-0 h-[46%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(44,7,17,0) 0%, rgba(44,7,17,0.42) 34%, rgba(52,8,19,0.88) 70%, #360915 100%)',
+                'linear-gradient(180deg, rgba(44,7,17,0) 0%, rgba(44,7,17,0.38) 38%, rgba(52,8,19,0.84) 74%, #360915 100%)',
             }}
           />
         </div>
